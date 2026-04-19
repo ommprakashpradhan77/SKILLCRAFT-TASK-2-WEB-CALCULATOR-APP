@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calc — Calculator App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="bg-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <main class="wrapper">
+
+        <div class="calc-label">
+            <span class="dot"></span> CALCULATOR
+        </div>
+
+        <div class="calculator" id="calculator">
+
+            <!-- Display -->
+            <div class="display">
+                <div class="display-expr" id="expression"></div>
+                <div class="display-main" id="displayMain">0</div>
+                <div class="display-meta">
+                    <span id="memLabel" class="mem-label"></span>
+                    <span id="modeLabel" class="mode-label">DEG</span>
+                </div>
+            </div>
+
+            <!-- History panel (hidden by default, now open by default) -->
+            <div class="history-panel open" id="historyPanel">
+                <div class="history-header">
+                    <span>History</span>
+                    <button id="clearHistory" class="clear-hist-btn">Clear</button>
+                </div>
+                <ul id="historyList"></ul>
+                <p class="hist-empty" id="histEmpty">No calculations yet.</p>
+            </div>
+
+            <!-- Button grid -->
+            <div class="btn-grid">
+
+                <!-- Row 1 — utility -->
+                <button class="btn btn-util" data-action="history">🕒 HIS</button>
+                <button class="btn btn-util" data-action="mc">MC</button>
+                <button class="btn btn-util" data-action="mr">MR</button>
+                <button class="btn btn-util" data-action="ms">MS</button>
+                <button class="btn btn-util" data-action="m+">M+</button>
+
+                <!-- Row 2 — functions -->
+                <button class="btn btn-fn" data-action="percent">%</button>
+                <button class="btn btn-fn" data-action="sqrt">√</button>
+                <button class="btn btn-fn" data-action="square">x²</button>
+                <button class="btn btn-fn" data-action="inverse">1/x</button>
+                <button class="btn btn-clear" data-action="clear">AC</button>
+
+                <!-- Row 3 -->
+                <button class="btn btn-fn" data-action="sin">SIN</button>
+                <button class="btn btn-fn" data-action="cos">COS</button>
+                <button class="btn btn-fn" data-action="tan">TAN</button>
+                <button class="btn btn-fn" data-action="log">LOG</button>
+                <button class="btn btn-op" data-action="op" data-val="÷">÷</button>
+
+                <!-- Row 4 -->
+                <button class="btn btn-num" data-action="num" data-val="7">7</button>
+                <button class="btn btn-num" data-action="num" data-val="8">8</button>
+                <button class="btn btn-num" data-action="num" data-val="9">9</button>
+                <button class="btn btn-fn" data-action="del">DEL</button>
+                <button class="btn btn-op" data-action="op" data-val="×">×</button>
+
+                <!-- Row 5 -->
+                <button class="btn btn-num" data-action="num" data-val="4">4</button>
+                <button class="btn btn-num" data-action="num" data-val="5">5</button>
+                <button class="btn btn-num" data-action="num" data-val="6">6</button>
+                <button class="btn btn-fn" data-action="plusminus">±</button>
+                <button class="btn btn-op" data-action="op" data-val="−">−</button>
+
+                <!-- Row 6 -->
+                <button class="btn btn-num" data-action="num" data-val="1">1</button>
+                <button class="btn btn-num" data-action="num" data-val="2">2</button>
+                <button class="btn btn-num" data-action="num" data-val="3">3</button>
+                <button class="btn btn-fn" data-action="pi">π</button>
+                <button class="btn btn-op" data-action="op" data-val="+">+</button>
+
+                <!-- Row 7 -->
+                <button class="btn btn-num btn-zero" data-action="num" data-val="0">0</button>
+                <button class="btn btn-num" data-action="decimal">.</button>
+                <button class="btn btn-fn" data-action="paren">()</button>
+                <button class="btn btn-equals" data-action="equals">=</button>
+
+            </div>
+
+            <!-- Keyboard hint -->
+            <p class="keyboard-hint">⌨ Keyboard &amp; numpad supported</p>
+
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
